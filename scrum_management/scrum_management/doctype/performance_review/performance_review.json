@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-29 21:12:31.016966",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "employee",
+  "employee_name",
+  "review_date",
+  "review_time",
+  "scrum_manager",
+  "feedback",
+  "manager_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "label": "Review Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Text",
+   "label": "Feedback",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scrum_manager",
+   "fieldtype": "Link",
+   "label": "Scrum Manager",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "status",
+   "options": "Pending Review\nReview Scheduled\nFeedback Provided\nUnder Approval\nReview Approved\nReview Rejected",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fetch_if_empty": 1,
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status == 'Review Scheduled'",
+   "fieldname": "review_time",
+   "fieldtype": "Time",
+   "label": "Review Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manager_notes",
+   "fieldtype": "Text",
+   "label": "Manager Notes",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-08-29 22:09:52.822987",
+ "modified_by": "Administrator",
+ "module": "Scrum Management",
+ "name": "Performance Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

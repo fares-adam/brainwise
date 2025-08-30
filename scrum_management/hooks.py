@@ -117,9 +117,10 @@ app_license = "mit"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
+permission_query_conditions = {
+     "Project": "scrum_management.events.user.project_permission_query_conditions"
+	# "Event": ""Project": "crum_management.events.user.project_permission_query_conditions",
+}
 #
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
@@ -137,34 +138,56 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"User": {
+        # "after_insert": "scrum_management.events.user.assign_permissions_on_create"
+    },
+    "Department": {
+        "after_insert": "scrum_management.events.calculation.update_department_count",
+        "on_update": "scrum_management.events.calculation.update_department_count",
+        "on_trash": "scrum_management.events.calculation.update_department_count"
+    },
+    "Employee": {
+        "after_insert": [
+            "scrum_management.events.employee.enqueue_user_creation",
+            "scrum_management.events.calculation.update_employee_counts",
+            # "scrum_management.events.employee.assign_roles_after_insert"
+        ],
+        "on_update": "scrum_management.events.calculation.update_employee_counts",
+        "on_trash": "scrum_management.events.calculation.update_employee_counts"
+    },
+    "Project": {
+        "after_insert": "scrum_management.events.calculation.update_project_counts",
+        "on_update": "scrum_management.events.calculation.update_project_counts"
+    }
+
+	# "*": {
+	# 	"on_update": "method",
+	# 	"on_cancel": "method",
+	# 	"on_trash": "method"
+	# }
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"scrum_management.tasks.all"
-# 	],
-# 	"daily": [
-# 		"scrum_management.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"scrum_management.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"scrum_management.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"scrum_management.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	# "all": [
+	# 	# "scrum_management.tasks.all"
+	# # ],
+	"daily": [
+		"scrum_management.events.calculation.update_days_employed_daily",
+	]
+	# # "hourly": [
+	# # 	"scrum_management.tasks.hourly"
+	# ],
+	# "weekly": [
+	# 	"scrum_management.tasks.weekly"
+	# ],
+	# "monthly": [
+	# 	"scrum_management.tasks.monthly"
+	# ],
+}
 
 # Testing
 # -------
@@ -241,4 +264,17 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
+fixtures = [
+    "Custom Field",
+    "Custom DocPerm"
+    "",
+     {
+        "doctype": "Role",
+        "filters": [
+            ["name", "in", ["Scrum Manager", "Tech Lead", "Software Developer"]]  # <-- Your custom roles
+        ]
+    },
+    "Workflow",
+    "Print Format",
+    "Report"
+]
